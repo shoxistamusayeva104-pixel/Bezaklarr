@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yodgor Furnitura — G'allaorol</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f5f9;
+      color: #1f2328;
+      padding-bottom: 88px;
+    }
+
+    /* Yuqori binafsha qism */
+    .header {
+      background: linear-gradient(135deg, #6b11ff 0%, #8e24ff 100%);
+      color: #fff;
+      padding: 14px 14px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-badge {
+      background: #fff;
+      color: #6b11ff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    /* Mijoz va Menejer rejimi almashtirgichi */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: #6b11ff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      background: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      color: #222;
+    }
+
+    .fav-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ff2e55;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .role-banner {
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(107, 17, 255, 0.16);
+    }
+
+    .role-banner.customer {
+      background: linear-gradient(135deg, #5d0de6, #9b30ff);
+    }
+
+    .role-banner.manager {
+      background: linear-gradient(135deg, #1e1b4b, #4338ca);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      gap: 8px;
+    }
+
+    .tag-ready {
+      background: #efe6ff;
+      color: #6b11ff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-manager {
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .link-box {
+      width: 100%;
+      background: #f0f1f5;
+      border: 1px solid #e1e3ea;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #6b11ff;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: #3730a3;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #6b11ff;
+      border: 1.5px solid #6b11ff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-chip {
+      background: #fff;
+      border: 1px solid #e3e5ec;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: #6b11ff;
+      color: #fff;
+      border-color: #6b11ff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-emoji {
+      font-size: 34px;
+      background: #f5f2ff;
+      border-radius: 12px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .product-emoji img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 13px;
+      color: #6b11ff;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #dcdce5;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #f8f7ff;
+      border: 1px solid #e5e1ff;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: #3730a3;
+    }
+
+    /* Quluf parol oynasi (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1e1b4b;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .modal-error {
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* Pastki navigatsiya */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e6e7ee;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      position: relative;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #6b11ff;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      right: 22%;
+      background: #6b11ff;
+      color: #fff;
+      font-size: 10px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .nav-badge.green {
+      background: #16a34a;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2328;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Menejer quluf kodi oynasi -->
+  <div id="managerLockModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">🔒 Menejer kodini kiriting</div>
+      <div class="modal-desc">Menejer bo'limiga o'tish uchun maxfiy kodni yozing.</div>
+      <input
+        id="managerPinInput"
+        class="input-field"
+        type="password"
+        inputmode="numeric"
+        placeholder="Kodni kiriting"
+        onkeydown="if(event.key==='Enter') verifyManagerPin()"
+      />
+      <div id="managerPinError" class="modal-error"></div>
+      <div class="btn-row">
+        <button class="btn-outline" onclick="closeManagerLockModal()">Bekor qilish</button>
+        <button class="btn-dark" onclick="verifyManagerPin()">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="top-bar">
+      <button class="pill-btn" onclick="showToast('Hudud: G\'allaorol')">📍 G'allaorol ▾</button>
+      <div class="brand">
+        <span class="brand-badge">YF</span>
+        <span>Yodgor Furnitura</span>
+      </div>
+      <button class="pill-btn" onclick="copyShopLink()">🔗 Link</button>
+    </div>
+
+    <!-- Mijoz va Menejer rejimi almashtirgichi -->
+    <div class="mode-switcher">
+      <button id="btnModeCustomer" class="mode-btn active" onclick="switchRoleMode('customer')">
+        🛒 Mijoz bo'limi
+      </button>
+      <button id="btnModeManager" class="mode-btn" onclick="switchRoleMode('manager')">
+        🔒 Menejer bo'limi
+      </button>
+    </div>
+
+    <div class="search-row">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="Bezak, krujevo, lenta, tugma, zamok..."
+        oninput="renderProducts()"
+      />
+      <button class="fav-btn" onclick="showToast('Saralanganlar bo\'limi')">
+        ♡ <span id="favCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Joriy rejim banneri -->
+    <div id="roleBanner" class="role-banner customer">
+      <b>🛒 Mijoz bo'limi:</b> Mahsulotlarni tanlang, savatga qo'shing va buyurtmani to'g'ridan-to'g'ri Telegram botga yuboring.
+    </div>
+
+    <!-- 1. ASOSIY BO'LIM -->
+    <section id="tab-home" class="tab-section active">
+      <div class="card">
+        <div class="card-header">
+          <span>🔗 Sayt havolasi (Link)</span>
+          <span class="tag-ready">Mijozlarga tayyor</span>
+        </div>
+        <input
+          id="shopLinkInput"
+          class="link-box"
+          type="text"
+          value="https://saloxiddinovs165-code.github.io/Yodgor_furnituraaa/"
+          readonly
+        />
+        <div class="btn-row">
+          <button class="btn-primary" onclick="shareToTelegram()">📤 Telegram / Ulashish</button>
+          <button class="btn-outline" onclick="copyShopLink()">📋 Linkni nusxalash</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Kategoriyalar</h2>
+      <div class="categories" id="categoryBar">
+        <button class="cat-chip active" onclick="selectCategory('Barchasi', this)">Barchasi</button>
+        <button class="cat-chip" onclick="selectCategory('Krujevo', this)">Krujevo</button>
+        <button class="cat-chip" onclick="selectCategory('Lenta', this)">Lenta</button>
+        <button class="cat-chip" onclick="selectCategory('Tugma', this)">Tugma</button>
+        <button class="cat-chip" onclick="selectCategory('Zamok', this)">Zamok</button>
+        <button class="cat-chip" onclick="selectCategory('Bezak', this)">Bezak</button>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <!-- 2. SAVAT BO'LIMI -->
+    <section id="tab-cart" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <span>🛍 Mijoz savati</span>
+          <span id="cartTotalText">0 so'm</span>
+        </div>
+        <div id="cartItemsList">Savat hozircha bo'sh.</div>
+
+        <hr style="margin: 14px 0; border: none; border-top: 1px solid #eee;" />
+
+        <input id="customerName" class="input-field" type="text" placeholder="Ismingiz" />
+        <input id="customerPhone" class="input-field" type="tel" placeholder="Telefon raqamingiz (+998...)" />
+        <input id="customerNote" class="input-field" type="text" placeholder="Izoh (masalan: 5 metr oq krujevo)" />
+
+        <button class="btn-primary" style="width: 100%;" onclick="submitOrderToTelegram()">
+          ✅ Buyurtmani Telegramga yuborish
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BUYURTMALAR BO'LIMI -->
+    <section id="tab-orders" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <span>📦 Buyurtmalar ro'yxati</span>
+          <span id="ordersCountBadge" class="tag-ready">0 ta</span>
+        </div>
+        <div id="ordersList">Hali buyurtma berilmagan.</div>
+      </div>
+    </section>
+
+    <!-- 4. MENEJER BO'LIMI -->
+    <section id="tab-seller" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <span>👔 Menejer boshqaruv bo'limi</span>
+          <button class="btn-danger-sm" onclick="lockManagerSession()">Qulflash</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Jami mahsulotlar</div>
+            <div id="statProductsCount" class="stat-value">6</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Qabul qilingan buyurtmalar</div>
+            <div id="statOrdersCount" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <p style="font-size: 13px; color: #555; margin-bottom: 10px;">
+          Yangi mahsulot qo‘shish va Telegram botni tekshirish:
+        </p>
+        <input id="newProdName" class="input-field" type="text" placeholder="Mahsulot nomi (masalan: Atlas lenta 2 sm)" />
+        <input id="newProdCat" class="input-field" type="text" placeholder="Kategoriya (Krujevo, Lenta, Tugma, Zamok, Bezak)" />
+        <input id="newProdUnitQty" class="input-field" type="text" placeholder="Miqdori / o'lchovi (masalan: 1 metr, 5 metr, 10 dona)" />
+        <input id="newProdPrice" class="input-field" type="number" placeholder="Narxi (so'mda, masalan: 5000)" />
+        <input id="newProdImgUrl" class="input-field" type="url" placeholder="Rasm havolasi (URL, ixtiyoriy — https://...)" />
+        <label style="display:block; font-size:12px; color:#555; margin-bottom:6px;">Yoki qurilmadan rasm tanlang:</label>
+        <input id="newProdImgFile" class="input-field" type="file" accept="image/*" />
+        <button class="btn-dark" style="width: 100%; margin-bottom: 8px;" onclick="addNewProduct()">
+          ➕ Mahsulot qo'shish
+        </button>
+        <button class="btn-outline" style="width: 100%;" onclick="sendTestTelegramMessage()">
+          🤖 Telegram botga test xabar yuborish
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>📋 Mahsulotlarni boshqarish</span>
+        </div>
+        <div id="managerProductsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pastki navigatsiya -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="handleSellerTabClick('home', this)">
+      <span>🏠</span>
+      <span>Asosiy</span>
+    </button>
+    <button class="nav-item" data-tab="cart" onclick="handleSellerTabClick('cart', this)">
+      <span id="cartNavBadge" class="nav-badge">0</span>
+      <span>🛍</span>
+      <span>Savat</span>
+    </button>
+    <button class="nav-item" data-tab="orders" onclick="handleSellerTabClick('orders', this)">
+      <span id="ordersNavBadge" class="nav-badge green">0</span>
+      <span>📦</span>
+      <span>Buyurtmalar</span>
+    </button>
+    <button id="bottomLockBtn" class="nav-item" data-tab="seller" onclick="handleSellerTabClick('seller', this)">
+      <span id="bottomLockIcon">🔒</span>
+      <span>Menejer</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================
+    // 1. SAYT HAVOLASI, TELEGRAM VA MENEJER KODI SOZLAMALARI
+    // =========================================================
+    const DEFAULT_SHOP_LINK = "https://saloxiddinovs165-code.github.io/Yodgor_furnituraaa/";
+    const TELEGRAM_BOT_TOKEN = "9036369459:AAFfPXTEDE1ZvGuxIIyBOYGA29nphIoIlM4";
+    const TELEGRAM_CHAT_ID = "9211542770";
+    const MANAGER_PIN_CODE = "2011"; // Xohlasangiz o'zgartiring
+
+    // =========================================================
+    // 2. BOSHLANG'ICH MAHSULOTLAR VA HOLAT
+    // =========================================================
+    let products = [
+      { id: 1, name: "Turkiya krujevo", category: "Krujevo", unitQty: "1 metr", price: 12000, emoji: "🧵", image: "" },
+      { id: 2, name: "Atlas lenta 2.5 sm", category: "Lenta", unitQty: "1 metr", price: 4000, emoji: "🎀", image: "" },
+      { id: 3, name: "Marvarid tugma", category: "Tugma", unitQty: "10 dona", price: 8000, emoji: "🔘", image: "" },
+      { id: 4, name: "Yashirin zamok 50 sm", category: "Zamok", unitQty: "1 dona", price: 6000, emoji: "🤐", image: "" },
+      { id: 5, name: "Kristall bezak toshlar", category: "Bezak", unitQty: "1 paket", price: 15000, emoji: "💎", image: "" },
+      { id: 6, name: "Gipyur krujevo oq", category: "Krujevo", unitQty: "1 metr", price: 14000, emoji: "🪡", image: "" }
+    ];
+
+    let isManagerUnlocked = false;
+    let selectedCategory = "Barchasi";
+    let cart = [];
+    let orders = [];
+
+    // =========================================================
+    // 3. QULUF VA MENEJER KODINI TEKSHIRISH
+    // =========================================================
+    function openManagerLockModal() {
+      const modal = document.getElementById("managerLockModal");
+      const input = document.getElementById("managerPinInput");
+      const err = document.getElementById("managerPinError");
+      err.textContent = "";
+      input.value = "";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+    window.openManagerLockModal = openManagerLockModal;
+
+    function closeManagerLockModal() {
+      document.getElementById("managerLockModal").classList.remove("open");
+    }
+    window.closeManagerLockModal = closeManagerLockModal;
+
+    function verifyManagerPin() {
+      const entered = document.getElementById("managerPinInput").value.trim();
+      const err = document.getElementById("managerPinError");
+
+      if (entered === MANAGER_PIN_CODE) {
+        isManagerUnlocked = true;
+        document.getElementById("bottomLockIcon").textContent = "🔓";
+        closeManagerLockModal();
+        showToast("Kod to'g'ri! Menejer bo'limi ochildi.");
+        activateSection("seller");
+      } else {
+        err.textContent = "Kod noto'g'ri! Qaytadan kiriting.";
+      }
+    }
+    window.verifyManagerPin = verifyManagerPin;
+
+    function lockManagerSession() {
+      isManagerUnlocked = false;
+      document.getElementById("bottomLockIcon").textContent = "🔒";
+      showToast("Menejer bo'limi qulflandi");
+      switchRoleMode("customer");
+    }
+    window.lockManagerSession = lockManagerSession;
+
+    function switchRoleMode(role) {
+      if (role === "manager") {
+        if (!isManagerUnlocked) {
+          openManagerLockModal();
+          return;
+        }
+        activateSection("seller");
+      } else {
+        activateSection("home");
+      }
+    }
+    window.switchRoleMode = switchRoleMode;
+
+    function activateSection(tabName, buttonEl) {
+      document.querySelectorAll(".tab-section").forEach((sec) => {
+        sec.classList.remove("active");
+      });
+
+      const targetSection = document.getElementById("tab-" + tabName);
+      if (targetSection) {
+        targetSection.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+      if (buttonEl) {
+        buttonEl.classList.add("active");
+      } else {
+        const matchedBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+        if (matchedBtn) matchedBtn.classList.add("active");
+      }
+
+      const btnCust = document.getElementById("btnModeCustomer");
+      const btnMgr = document.getElementById("btnModeManager");
+      const banner = document.getElementById("roleBanner");
+
+      if (tabName === "seller") {
+        btnCust.classList.remove("active");
+        btnMgr.classList.add("active");
+        banner.className = "role-banner manager";
+        banner.innerHTML = "<b>👔 Menejer bo'limi:</b> Mahsulot qo'shish, o'chirish, buyurtmalarni ko'rish va Telegram botni tekshirish bo'limi.";
+        renderManagerProducts();
+      } else {
+        btnMgr.classList.remove("active");
+        btnCust.classList.add("active");
+        banner.className = "role-banner customer";
+        banner.innerHTML = "<b>🛒 Mijoz bo'limi:</b> Mahsulotlarni tanlang, savatga qo'shing va buyurtmani to'g'ridan-to'g'ri Telegram botga yuboring.";
+      }
+      updateManagerStats();
+    }
+
+    // =========================================================
+    // 4. PASTKI MENYU FUNKSIYASI: handleSellerTabClick
+    // =========================================================
+    function handleSellerTabClick(tabName, buttonEl) {
+      if (tabName === "seller" && !isManagerUnlocked) {
+        openManagerLockModal();
+        return;
+      }
+      activateSection(tabName, buttonEl);
+    }
+    window.handleSellerTabClick = handleSellerTabClick;
+
+    // =========================================================
+    // 5. TELEGRAMGA XABAR YUBORISH FUNKSIYASI
+    // =========================================================
+    async function sendTelegramText(messageText) {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: messageText,
+            parse_mode: "HTML"
+          })
+        });
+        const data = await res.json();
+        return Boolean(data.ok);
+      } catch (err) {
+        console.error("Telegram xatosi:", err);
+        return false;
+      }
+    }
+
+    async function sendTestTelegramMessage() {
+      const ok = await sendTelegramText(
+        "✅ <b>Yodgor Furnitura</b> sayti Telegram botga muvaffaqiyatli ulandi!"
+      );
+      showToast(ok ? "Test xabar Telegramga yuborildi!" : "Yuborishda xatolik (botga /start bosing)");
+    }
+
+    // =========================================================
+    // 6. MAHSULOTLAR, SAVAT VA BUYURTMALAR
+    // =========================================================
+    function selectCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProductMedia(p) {
+      if (p.image) {
+        return `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.parentNode.textContent='${p.emoji || "✨"}';" />`;
+      }
+      return p.emoji || "✨";
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = products.filter((p) => {
+        const matchesCat = selectedCategory === "Barchasi" || p.category === selectedCategory;
+        const matchesSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p style='grid-column: 1/-1; color:#666;'>Mos mahsulot topilmadi.</p>";
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <div class="product-card">
+            <div>
+              <div class="product-emoji">${renderProductMedia(p)}</div>
+              <div class="product-title">${p.name}</div>
+              <div style="font-size:12px; color:#555; margin-bottom:4px;">📏 ${p.unitQty || "1 dona"}</div>
+              <div class="product-price">${p.price.toLocaleString()} so'm</div>
+            </div>
+            <button class="btn-primary" onclick="addToCart(${p.id})">+ Savatga</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderManagerProducts() {
+      const listEl = document.getElementById("managerProductsList");
+      if (!listEl) return;
+
+      if (products.length === 0) {
+        listEl.innerHTML = "Mahsulotlar ro'yxati bo'sh.";
+        return;
+      }
+
+      listEl.innerHTML = products
+        .map(
+          (p) => `
+          <div class="list-item">
+            <div>
+              <b>${p.emoji} ${p.name}</b> <span style="color:#3730a3; font-weight:700;">(${p.unitQty || "1 dona"})</span><br/>
+              <span style="color:#666;">${p.category} — ${p.price.toLocaleString()} so'm</span>
+            </div>
+            <button class="btn-danger-sm" onclick="deleteProduct(${p.id})">O'chirish</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function deleteProduct(productId) {
+      products = products.filter((p) => p.id !== productId);
+      renderProducts();
+      renderManagerProducts();
+      updateManagerStats();
+      showToast("Mahsulot o'chirildi");
+    }
+
+    function updateManagerStats() {
+      const pEl = document.getElementById("statProductsCount");
+      const oEl = document.getElementById("statOrdersCount");
+      if (pEl) pEl.textContent = products.length;
+      if (oEl) oEl.textContent = orders.length;
+    }
+
+    function addToCart(productId) {
+      const item = products.find((p) => p.id === productId);
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      showToast("Savatga qo'shildi");
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById("cartNavBadge").textContent = totalQty;
+      document.getElementById("cartTotalText").textContent = totalPrice.toLocaleString() + " so'm";
+
+      const listEl = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = "Savat hozircha bo'sh.";
+        return;
+      }
+
+      listEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="list-item">
+            <span>${item.name} (${item.unitQty || "1 dona"}) × ${item.qty}</span>
+            <b>${(item.price * item.qty).toLocaleString()} so'm</b>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function submitOrderToTelegram() {
+      if (cart.length === 0) {
+        showToast("Avval savatga mahsulot qo'shing!");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim() || "Ko'rsatilmagan";
+      const phone = document.getElementById("customerPhone").value.trim() || "Ko'rsatilmagan";
+      const note = document.getElementById("customerNote").value.trim() || "-";
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const itemsLines = cart
+        .map((i, idx) => `${idx + 1}. ${i.name} [${i.unitQty || "1 dona"}] — ${i.qty} marta (${(i.price * i.qty).toLocaleString()} so'm)`)
+        .join("\n");
+
+      const msg =
+        `🛍 <b>Yangi buyurtma — Yodgor Furnitura</b>\n\n` +
+        `👤 Mijoz: ${name}\n` +
+        `📞 Telefon: ${phone}\n` +
+        `📝 Izoh: ${note}\n\n` +
+        `📦 <b>Mahsulotlar:</b>\n${itemsLines}\n\n` +
+        `💰 <b>Jami: ${totalPrice.toLocaleString()} so'm</b>`;
+
+      const sent = await sendTelegramText(msg);
+
+      orders.unshift({
+        id: Date.now(),
+        customer: name,
+        phone: phone,
+        date: new Date().toLocaleTimeString(),
+        total: totalPrice,
+        status: sent ? "Telegramga yuborildi ✅" : "Mahalliy saqlandi ⚠️"
+      });
+
+      document.getElementById("ordersNavBadge").textContent = orders.length;
+      document.getElementById("ordersCountBadge").textContent = orders.length + " ta";
+      document.getElementById("ordersList").innerHTML = orders
+        .map(
+          (o) => `
+          <div class="list-item">
+            <div>
+              <b>${o.customer}</b> (${o.phone})<br/>
+              <span style="color:#666;">${o.date} — ${o.status}</span>
+            </div>
+            <b>${o.total.toLocaleString()} so'm</b>
+          </div>
+        `
+        )
+        .join("");
+
+      cart = [];
+      updateCartUI();
+      updateManagerStats();
+      showToast(sent ? "Buyurtma Telegramga yuborildi!" : "Buyurtma saqlandi (botga /start bosing)");
+      activateSection("orders");
+    }
+
+    function finalizeNewProduct(name, category, unitQty, price, imageSrc) {
+      products.unshift({
+        id: Date.now(),
+        name,
+        category,
+        unitQty,
+        price,
+        emoji: "✨",
+        image: imageSrc || ""
+      });
+
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdCat").value = "";
+      document.getElementById("newProdUnitQty").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdImgUrl").value = "";
+      document.getElementById("newProdImgFile").value = "";
+      renderProducts();
+      renderManagerProducts();
+      updateManagerStats();
+      showToast("Yangi mahsulot qo'shildi!");
+    }
+
+    function addNewProduct() {
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value.trim() || "Bezak";
+      const unitQty = document.getElementById("newProdUnitQty").value.trim() || "1 dona";
+      const price = Number(document.getElementById("newProdPrice").value);
+      const urlVal = document.getElementById("newProdImgUrl").value.trim();
+      const fileInput = document.getElementById("newProdImgFile");
+      const file = fileInput && fileInput.files && fileInput.files[0];
+
+      if (!name || !price) {
+        showToast("Nom va narxni kiriting!");
+        return;
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          finalizeNewProduct(name, category, unitQty, price, ev.target.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        finalizeNewProduct(name, category, unitQty, price, urlVal);
+      }
+    }
+
+    // =========================================================
+    // 7. LINK NUSXALASH VA ULASHISH
+    // =========================================================
+    function getShopLink() {
+      const inputEl = document.getElementById("shopLinkInput");
+      const val = inputEl && inputEl.value.trim();
+      return val || DEFAULT_SHOP_LINK;
+    }
+
+    function copyShopLink() {
+      const linkVal = getShopLink();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkVal).catch(() => {});
+      }
+      showToast("Sayt havolasi nusxalandi!");
+    }
+
+    function shareToTelegram() {
+      const linkVal = encodeURIComponent(getShopLink());
+      const text = encodeURIComponent("Yodgor Furnitura (G'allaorol) — onlayn katalog va buyurtma:");
+      window.open(`https://t.me/share/url?url=${linkVal}&text=${text}`, "_blank");
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2600);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("shopLinkInput").value = DEFAULT_SHOP_LINK;
+      renderProducts();
+      renderManagerProducts();
+      updateCartUI();
+      updateManagerStats();
+    });
+  </script>
+</body>
+</html>
